@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" href="petals-icon.svg" type="image/svg+xml">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Petals — Download</title>
+  <link rel="stylesheet" href="common.css">
+  <link rel="stylesheet" href="forest.css">
+  <link rel="stylesheet" href="libadwaita.css">
+  <link rel="stylesheet" href="m3e.css">
+  <script>document.documentElement.dataset.theme=localStorage.getItem('petals-theme')||'forest'</script>
+</head>
+<body>
+  <div class="page-layout">
+
+    <header class="site-header">
+      <button class="hamburger-btn" id="hamburger-btn" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+      <form class="header-search" action="search" method="GET">
+        <input type="text" class="header-search-input" name="q" placeholder="Search">
+        <button type="submit" class="header-search-btn" aria-label="Search">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </button>
+      </form>
+      <div class="site-title">Petals <em>✦</em></div>
+    </header>
+ 
+    <!-- Nav drawer -->
+    <div class="nav-drawer-overlay" id="nav-drawer-overlay"></div>
+    <nav class="nav-drawer" id="nav-drawer">
+      <div class="nav-drawer-header">
+        <div class="nav-drawer-title">Petals <em>✦</em></div>
+        <button class="nav-drawer-close" id="nav-drawer-close">✕</button>
+      </div>
+      <div class="nav-drawer-links">
+          <a href="home" class="drawer-link"><span class="drawer-link-icon"><i data-lucide="layout"></i></span>feed</a>
+          <a href="messages" class="drawer-link"><span class="drawer-link-icon"><i data-lucide="message-square"></i></span>messages</a>
+          <a href="saved" class="drawer-link"><span class="drawer-link-icon"><i data-lucide="bookmark"></i></span>saved</a>
+          <a href="search" class="drawer-link"><span class="drawer-link-icon"><i data-lucide="search"></i></span>search</a>
+          <a href="download" class="drawer-link active"><span class="drawer-link-icon"><i data-lucide="download"></i></span>download</a> 
+          <a href="settings" class="drawer-link"><span class="drawer-link-icon"><i data-lucide="settings"></i></span>settings</a>
+      </div>
+    </nav>
+    <div class="download-page">
+
+      <div class="download-hero">
+        <span class="download-hero-icon"><i data-lucide="download" style="width:32px;height:32px;display:block"></i></span>
+        <div class="download-hero-title">Get <em>Petals</em></div>
+        <div class="download-hero-sub">take it with you, everywhere</div>
+      </div>
+
+      <div class="download-cards">
+
+        <!-- Android -->
+        <div class="dl-card">
+          <div class="dl-card-icon"><i data-lucide="smartphone" style="width:28px;height:28px;display:block"></i></div>
+          <div class="dl-card-info">
+            <div class="dl-card-name">Android</div>
+            <div class="dl-card-meta" id="dl-android-meta">APK · v0.2.0</div>
+          </div>
+          <button class="dl-btn dl-btn-primary" id="dl-android-btn">Download</button>
+        </div>
+
+        <!-- iOS — coming soon -->
+        <div class="dl-card">
+          <div class="dl-card-icon"><i data-lucide="smartphone" style="width:28px;height:28px;display:block"></i></div>
+          <div class="dl-card-info">
+            <div class="dl-card-name">
+              iOS
+              <span class="dl-badge-soon">soon</span>
+            </div>
+            <div class="dl-card-meta">App Store · coming soon</div>
+          </div>
+          <button class="dl-btn dl-btn-muted" disabled>Coming soon</button>
+        </div>
+
+      </div>
+
+      <!-- Release notes -->
+      <div class="download-info">
+        <div class="download-info-label">Release notes</div>
+
+        <div class="release-row">
+          <span class="release-ver">v0.2.0</span>
+          <span class="release-note">Profile page and online status tracking</span>
+          <span class="release-date">Jul 2026</span>
+        </div>
+
+        <div class="release-row">
+          <span class="release-ver">v0.1.8</span>
+          <span class="release-note">Profile page and online status tracking</span>
+          <span class="release-date">Jul 2026</span>
+        </div>
+
+        <div class="release-row">
+          <span class="release-ver">v0.1.7.1</span>
+          <span class="release-note">Minor bug fix</span>
+          <span class="release-date">Jul 2026</span>
+        </div>
+
+        <div class="release-row">
+          <span class="release-ver">v0.1.7</span>
+          <span class="release-note">Online tracker is back (can be disabled in settings)!</span>
+          <span class="release-date">Jul 2026</span>
+        </div>
+
+        <div class="release-row">
+          <span class="release-ver">v0.1.6</span>
+          <span class="release-note">Settings page, improved auto-updater with progress bar</span>
+          <span class="release-date">Jul 2026</span>
+        </div>
+
+        <div class="release-row">
+          <span class="release-ver">v0.1.5</span>
+          <span class="release-note">Auto updating, new UI, and new backend!</span>
+          <span class="release-date">Jul 2026</span>
+        </div>
+
+        <div class="release-row">
+          <span class="release-ver">v0.1.4</span>
+          <span class="release-note">Icon added</span>
+          <span class="release-date">Apr 2026</span>
+        </div>
+
+        <div class="release-row">
+          <span class="release-ver">v0.1.3</span>
+          <span class="release-note">2FA authentication added</span>
+          <span class="release-date">Apr 2026</span>
+        </div>
+
+        <div class="release-row">
+          <span class="release-ver">v0.1.2</span>
+          <span class="release-note">Push Notifications, Groups, clickable followers/following list, embeds, and more...</span>
+          <span class="release-date">Mar 2026</span>
+        </div>
+
+        <div class="release-row">
+          <span class="release-ver">v0.1.1</span>
+          <span class="release-note">Bug fixes</span>
+          <span class="release-date">Mar 2026</span>
+        </div>
+
+        <div class="release-row">
+          <span class="release-ver">v0.1.0</span>
+          <span class="release-note">Initial release — feed, messages, groups, and profiles.</span>
+          <span class="release-date">Mar 2026</span>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Toast -->
+  <div class="dl-toast" id="dl-toast">download starting...</div>
+
+  <script>
+    function showToast(msg) {
+      var toast = document.getElementById('dl-toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(function() { toast.classList.remove('show'); }, 2800);
+    }
+
+    fetch('version.json')
+      .then(function(r) { return r.json(); })
+      .then(function(v) {
+        document.getElementById('dl-android-meta').textContent = 'APK · v' + v.versionName;
+        document.getElementById('dl-android-btn').addEventListener('click', function() {
+          showToast('download starting...');
+          window.location.href = v.apkUrl;
+        });
+      })
+      .catch(function() {
+        document.getElementById('dl-android-btn').addEventListener('click', function() {
+          showToast('download starting...');
+              window.location.href = 'petals-v2.0.apk';
+        });
+      });
+  </script>
+  <script src="nav.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>lucide.createIcons();</script>
+</body>
+</html>

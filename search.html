@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" href="petals-icon.svg" type="image/svg+xml">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Petals — Search</title>
+  <link rel="stylesheet" href="common.css">
+  <link rel="stylesheet" href="forest.css">
+  <link rel="stylesheet" href="libadwaita.css">
+  <link rel="stylesheet" href="m3e.css">
+  <script>document.documentElement.dataset.theme=localStorage.getItem('petals-theme')||'forest'</script>
+</head>
+<body>
+  <div class="page-layout">
+
+    <header class="site-header">
+      <button class="hamburger-btn" id="hamburger-btn" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="header-search">
+        <input type="text" class="header-search-input" id="search-input" placeholder="Search glances and users...">
+        <button class="header-search-btn" id="search-submit" aria-label="Search">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </button>
+      </div>
+      <div class="site-title">Petals <em>✦</em></div>
+    </header>
+ 
+    <div class="nav-drawer-overlay" id="nav-drawer-overlay"></div>
+    <nav class="nav-drawer" id="nav-drawer">
+      <div class="nav-drawer-header">
+        <div class="nav-drawer-title">Petals <em>✦</em></div>
+        <button class="nav-drawer-close" id="nav-drawer-close">✕</button>
+      </div>
+      <div class="nav-drawer-links">
+          <a href="home" class="drawer-link"><span class="drawer-link-icon"><i data-lucide="layout"></i></span>feed</a>
+          <a href="messages" class="drawer-link"><span class="drawer-link-icon"><i data-lucide="message-square"></i></span>messages</a>
+          <a href="saved" class="drawer-link"><span class="drawer-link-icon"><i data-lucide="bookmark"></i></span>saved</a>
+          <a href="search" class="drawer-link active"><span class="drawer-link-icon"><i data-lucide="search"></i></span>search</a>
+          <a href="download" class="drawer-link"><span class="drawer-link-icon"><i data-lucide="download"></i></span>download</a> 
+          <a href="settings" class="drawer-link"><span class="drawer-link-icon"><i data-lucide="settings"></i></span>settings</a>
+      </div>
+    </nav>
+
+    <div class="feed-tabs search-tabs">
+      <button class="feed-tab active" id="tab-glances">✦ Glances</button>
+      <button class="feed-tab" id="tab-users">Users</button>
+    </div>
+
+    <div id="search-results">
+      <div class="loading-text" id="search-hint">type something to search</div>
+    </div>
+
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase.js"></script>
+  <script src="accounts.js"></script>
+  <script src="auth.js"></script>
+  <script src="nav.js"></script>
+  <script src="follows.js"></script>
+  <script src="polls.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked@12/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3/dist/purify.min.js"></script>
+  <script src="feed.js"></script>
+  <script src="search.js"></script>
+  <script src="player.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>lucide.createIcons();</script>
+</body>
+</html>

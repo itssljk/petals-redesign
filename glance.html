@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" href="petals-icon.svg" type="image/svg+xml">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Petals — Glance</title>
+  <link rel="stylesheet" href="common.css">
+  <link rel="stylesheet" href="forest.css">
+  <link rel="stylesheet" href="libadwaita.css">
+  <link rel="stylesheet" href="m3e.css">
+  <script>document.documentElement.dataset.theme=localStorage.getItem('petals-theme')||'forest'</script>
+</head>
+<body>
+  <div class="page-layout">
+
+    <header class="site-header">
+      <button class="hamburger-btn" id="hamburger-btn" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+      <form class="header-search" action="search" method="GET">
+        <input type="text" class="header-search-input" name="q" placeholder="Search">
+        <button type="submit" class="header-search-btn" aria-label="Search">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </button>
+      </form>
+      <div class="site-title">Petals <em>✦</em></div>
+    </header>
+ 
+    <!-- Nav drawer -->
+    <div class="nav-drawer-overlay" id="nav-drawer-overlay"></div>
+    <nav class="nav-drawer" id="nav-drawer">
+      <div class="nav-drawer-header">
+        <div class="nav-drawer-title">Petals <em>✦</em></div>
+        <button class="nav-drawer-close" id="nav-drawer-close">✕</button>
+      </div>
+      <div class="nav-drawer-links">
+          <a href="home" class="drawer-link"><span class="drawer-link-icon"><i data-lucide="layout"></i></span>feed</a>
+          <a href="messages" class="drawer-link"><span class="drawer-link-icon"><i data-lucide="message-square"></i></span>messages</a>
+          <a href="saved" class="drawer-link"><span class="drawer-link-icon"><i data-lucide="bookmark"></i></span>saved</a>
+          <a href="search" class="drawer-link"><span class="drawer-link-icon"><i data-lucide="search"></i></span>search</a>
+          <a href="download" class="drawer-link"><span class="drawer-link-icon"><i data-lucide="download"></i></span>download</a> 
+          <a href="settings" class="drawer-link"><span class="drawer-link-icon"><i data-lucide="settings"></i></span>settings</a>
+      </div>
+    </nav>
+    <a href="home" class="profile-back-link"><i data-lucide="arrow-left" style="width:14px;height:14px;vertical-align:middle;margin-right:4px"></i> back to feed</a>
+
+    <div class="feed-label">✦ &nbsp;glance</div>
+
+    <div id="feed">
+      <div class="loading-text">loading glance...</div>
+    </div>
+
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase.js"></script>
+  <script src="accounts.js"></script>
+  <script src="auth.js"></script>
+  <script src="nav.js"></script>
+  <script src="follows.js"></script>
+  <script src="polls.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked@12/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3/dist/purify.min.js"></script>
+  <script src="feed.js"></script>
+  <script src="player.js"></script>
+  <script>
+    (async function () {
+      const params = new URLSearchParams(window.location.search);
+      const glanceId = params.get('id');
+      if (!glanceId) { window.location.href = 'home'; return; }
+
+      const { data: { session } } = await supaglance.auth.getSession();
+      currentUserId = session?.user?.id || null;
+
+      followingSet = await getFollowing(currentUserId);
+
+      if (currentUserId) {
+        const { data: saves } = await supaglance
+          .from('saved_glances').select('glance_id').eq('user_id', currentUserId);
+        savedSet = new Set((saves || []).map(s => s.glance_id));
+      }
+
+      const { data: glance, error } = await supaglance
+        .from('glances')
+        .select(`
+          *,
+          profiles(username, avatar_url),
+          likes(user_id),
+          reglances(user_id),
+          comments(id),
+          original:reglance_of(content, media_url, profiles(username, avatar_url))
+        `)
+        .eq('id', glanceId)
+        .single();
+
+      const feedEl = document.getElementById('feed');
+
+      if (error || !glance) {
+        feedEl.innerHTML = '<div class="loading-text">glance not found</div>';
+        return;
+      }
+
+      const canonicalId = glance.reglance_of ?? glance.id;
+      pollsMap = await fetchPollsForGlances([canonicalId], currentUserId);
+
+      // Update page title
+      const author = glance.profiles?.username ?? 'unknown';
+      document.title = `Petals — @${author}'s glance`;
+
+      feedEl.innerHTML = renderGlanceCard(glance, 0, [glance]);
+
+      // Wire events
+      feedEl.querySelectorAll('.like-btn').forEach(btn => btn.addEventListener('click', handleLike));
+      feedEl.querySelectorAll('.reglance-btn').forEach(btn => btn.addEventListener('click', handleReglance));
+      feedEl.querySelectorAll('.delete-btn').forEach(btn => btn.addEventListener('click', () => { window.location.href = 'home'; }));
+      feedEl.querySelectorAll('.follow-btn').forEach(btn => btn.addEventListener('click', handleInlineFollow));
+      feedEl.querySelectorAll('.comment-toggle-btn').forEach(btn => btn.addEventListener('click', handleCommentToggle));
+      feedEl.querySelectorAll('.comment-submit-btn').forEach(btn => btn.addEventListener('click', handleCommentPost));
+      feedEl.querySelectorAll('.comment-input').forEach(inp => inp.addEventListener('keydown', e => { if (e.key === 'Enter') handleCommentPost({ currentTarget: inp.closest('.comment-form').querySelector('.comment-submit-btn') }); }));
+      feedEl.querySelectorAll('.save-btn').forEach(btn => btn.addEventListener('click', handleSave));
+      if (typeof wirePollButtons === 'function') wirePollButtons(feedEl);
+
+      // Auto-open comments on permalink
+      const commentSection = document.getElementById(`comments-${canonicalId}`);
+      if (commentSection) {
+        commentSection.classList.remove('hidden');
+        loadComments(canonicalId);
+      }
+    })();
+  </script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>lucide.createIcons();</script>
+</body>
+</html>

@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" href="petals-icon.svg" type="image/svg+xml">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Petals — Settings</title>
+  <link rel="stylesheet" href="common.css">
+  <link rel="stylesheet" href="forest.css">
+  <link rel="stylesheet" href="libadwaita.css">
+  <link rel="stylesheet" href="m3e.css">
+  <script>document.documentElement.dataset.theme=localStorage.getItem('petals-theme')||'forest'</script>
+</head>
+<body>
+  <div class="page-layout">
+
+    <header class="site-header">
+      <button class="hamburger-btn" id="hamburger-btn" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="site-title">Petals <em>✦</em></div>
+    </header>
+ 
+    <!-- Nav drawer -->
+    <div class="nav-drawer-overlay" id="nav-drawer-overlay"></div>
+    <nav class="nav-drawer" id="nav-drawer">
+      <div class="nav-drawer-header">
+        <div class="nav-drawer-title">Petals <em>✦</em></div>
+        <button class="nav-drawer-close" id="nav-drawer-close">✕</button>
+      </div>
+      <div class="nav-drawer-links">
+          <a href="home" class="drawer-link"><span class="drawer-link-icon"><i data-lucide="layout"></i></span>feed</a>
+          <a href="messages" class="drawer-link"><span class="drawer-link-icon"><i data-lucide="message-square"></i></span>messages</a>
+          <a href="saved" class="drawer-link"><span class="drawer-link-icon"><i data-lucide="bookmark"></i></span>saved</a>
+          <a href="search" class="drawer-link"><span class="drawer-link-icon"><i data-lucide="search"></i></span>search</a>
+          <a href="download" class="drawer-link"><span class="drawer-link-icon"><i data-lucide="download"></i></span>download</a> 
+          <a href="settings" class="drawer-link active"><span class="drawer-link-icon"><i data-lucide="settings"></i></span>settings</a>
+      </div>
+    </nav>
+    <div class="settings-page">
+
+      <!-- Profile -->
+      <section class="settings-section">
+        <div class="section-header">
+          <div class="section-icon"><i data-lucide="user" style="width:18px;height:18px;display:block"></i></div>
+          <div>
+            <div class="section-title">Profile</div>
+            <div class="section-sub">How others see you</div>
+          </div>
+        </div>
+
+        <div class="avatar-row">
+          <div class="avatar-preview" id="avatar-preview">?</div>
+          <div class="avatar-info">
+            <div class="avatar-name" id="avatar-display-name">@unknown</div>
+            <div class="avatar-email" id="avatar-email">—</div>
+          </div>
+        </div>
+
+        <div class="settings-field">
+          <label class="field-label">Username</label>
+          <div class="field-row">
+            <input type="text" id="username-input" placeholder="your_handle" class="settings-input" autocomplete="off" pattern="[a-z0-9_]+" title="Lowercase letters, numbers, and underscores only">
+            <button class="save-btn" id="save-username-btn">Save</button>
+          </div>
+          <div class="field-hint">Lowercase letters, numbers and underscores only</div>
+        </div>
+
+        <div class="settings-field">
+          <label class="field-label">Avatar</label>
+          <div class="upload-zone" id="upload-zone">
+            <input type="file" id="avatar-file" accept="image/webp,image/png,image/jpeg,image/gif" style="display:none">
+            <div class="upload-icon"><i data-lucide="upload" style="width:24px;height:24px;display:block"></i></div>
+            <div class="upload-text">Click or drag an image here</div>
+            <div class="upload-sub">JPG, PNG, GIF, WEBP — max 2MB</div>
+          </div>
+          <div id="upload-progress" class="upload-progress" style="display:none">
+            <div class="upload-bar" id="upload-bar"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Account -->
+      <section class="settings-section">
+        <div class="section-header">
+          <div class="section-icon"><i data-lucide="sliders" style="width:18px;height:18px;display:block"></i></div>
+          <div>
+            <div class="section-title">Account</div>
+            <div class="section-sub">Credentials & security</div>
+          </div>
+        </div>
+
+        <div class="settings-field">
+          <label class="field-label">New Email</label>
+          <div class="field-row">
+            <input type="email" id="email-input" placeholder="new@email.com" class="settings-input">
+            <button class="save-btn" id="save-email-btn">Update</button>
+          </div>
+          <div class="field-hint">A confirmation will be sent to the new address</div>
+        </div>
+
+        <div class="settings-field">
+          <label class="field-label">New Password</label>
+          <div class="field-row">
+            <input type="password" id="password-input" placeholder="••••••••" class="settings-input">
+            <button class="save-btn" id="save-password-btn">Update</button>
+          </div>
+          <div class="field-hint">Minimum 6 characters</div>
+        </div>
+
+        <div class="settings-field">
+          <label class="field-label">Online Status</label>
+          <div class="field-row toggle-row">
+            <div>
+              <div class="toggle-label-text">Show when you're online</div>
+              <div class="field-hint" style="margin-top:2px">Others can see your last active time on your profile</div>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" id="show-online-toggle" checked>
+              <span class="toggle-track"></span>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- Display -->
+      <section class="settings-section">
+        <div class="section-header">
+          <div class="section-icon"><i data-lucide="eye" style="width:18px;height:18px;display:block"></i></div>
+          <div>
+            <div class="section-title">Display</div>
+            <div class="section-sub">Appearance & theme</div>
+          </div>
+        </div>
+
+        <div class="settings-field">
+          <label class="field-label">Theme</label>
+          <div class="theme-options" id="theme-options">
+            <label class="theme-option" data-theme-value="forest">
+              <input type="radio" name="theme" value="forest" checked>
+              <span class="theme-option-label">Forest</span>
+              <span class="theme-option-desc">Dark nature-inspired</span>
+            </label>
+            <label class="theme-option" data-theme-value="libadwaita">
+              <input type="radio" name="theme" value="libadwaita">
+              <span class="theme-option-label">Libadwaita</span>
+              <span class="theme-option-desc">Light & clean</span>
+            </label>
+            <label class="theme-option" data-theme-value="m3e">
+              <input type="radio" name="theme" value="m3e">
+              <span class="theme-option-label">M3 Expressive</span>
+              <span class="theme-option-desc">Dark violet spring physics</span>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- Two-Factor Authentication -->
+      <section class="settings-section" id="totp-section">
+        <div class="section-header">
+          <div class="section-icon"><i data-lucide="shield" style="width:18px;height:18px;display:block"></i></div>
+          <div>
+            <div class="section-title">
+              Two-Factor Authentication
+              <span class="totp-badge totp-badge-off" id="totp-status-badge">disabled</span>
+            </div>
+            <div class="section-sub">TOTP authenticator app (Google Auth, Proton Pass, etc.)</div>
+          </div>
+        </div>
+
+        <!-- Disabled state -->
+        <div id="totp-disabled-view">
+          <p class="totp-desc">
+            Add an extra layer of security. Each login will require a 6-digit code from your authenticator app.
+          </p>
+          <button class="save-btn totp-enable-btn" id="enable-2fa-btn">Set up 2FA</button>
+        </div>
+
+        <!-- Setup / QR flow -->
+        <div id="totp-setup-view" style="display:none">
+          <p class="totp-desc">
+            Scan the QR code with your authenticator app, then enter the 6-digit code to confirm.
+          </p>
+
+          <div class="totp-qr-wrapper">
+            <div id="totp-qr-container" class="totp-qr"></div>
+          </div>
+
+          <div class="totp-secret-row">
+            <span class="field-hint" style="flex:1">Can't scan? Enter this key manually:</span>
+            <code class="totp-secret" id="totp-secret-text"></code>
+            <button class="totp-copy-btn" id="copy-secret-btn" title="Copy secret"><i data-lucide="copy" style="width:14px;height:14px;vertical-align:middle"></i></button>
+          </div>
+
+        <div style="text-align:center; margin-top: 8px;">
+          <a id="totp-uri-link" href="#" class="field-hint">Open in authenticator app</a>
+        </div>
+
+          <div class="settings-field" style="margin-top:14px">
+            <label class="field-label">Verification Code</label>
+            <div class="field-row">
+              <input
+                type="text"
+                id="totp-code-input"
+                placeholder="000000"
+                class="settings-input totp-code-input"
+                inputmode="numeric"
+                autocomplete="one-time-code"
+                maxlength="6"
+              >
+              <button class="save-btn" id="verify-totp-btn">Verify & Enable</button>
+            </div>
+            <div class="field-hint">Enter the 6-digit code shown in your app</div>
+          </div>
+
+          <button class="totp-cancel-btn" id="cancel-setup-btn">Cancel</button>
+        </div>
+
+        <!-- Enabled state -->
+        <div id="totp-enabled-view" style="display:none">
+          <div class="totp-enabled-row">
+            <div class="totp-enabled-icon"><i data-lucide="lock" style="width:22px;height:22px;display:block"></i></div>
+            <div class="totp-enabled-info">
+              <div class="totp-enabled-name" id="totp-factor-name">Authenticator App</div>
+              <div class="field-hint">Your account is protected with 2FA</div>
+            </div>
+          </div>
+          <button class="totp-disable-btn" id="disable-2fa-btn">Disable 2FA</button>
+        </div>
+      </section>
+
+      <!-- Accounts switcher -->
+      <section class="settings-section">
+        <div class="section-header">
+          <div class="section-icon"><i data-lucide="arrow-left-right" style="width:18px;height:18px;display:block"></i></div>
+          <div>
+            <div class="section-title">Accounts</div>
+            <div class="section-sub">Switch between saved accounts</div>
+          </div>
+        </div>
+
+        <!-- Current account -->
+        <div class="current-account-row">
+          <div class="current-account-dot"></div>
+          <div class="account-item-info">
+            <div class="account-item-name" id="current-account-username"></div>
+            <div class="account-item-email" id="current-account-email">—</div>
+          </div>
+          <button class="signout-btn" id="signout-btn">Sign out</button>
+        </div>
+
+        <!-- Other saved accounts -->
+        <div id="account-list"></div>
+
+        <!-- Add account -->
+        <button class="add-account-btn" id="add-account-btn">
+          <i data-lucide="plus" style="width:16px;height:16px;vertical-align:middle;margin-right:6px"></i> Add another account
+        </button>
+      </section>
+
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase.js"></script>
+  <script src="accounts.js"></script>
+  <script src="auth.js"></script>
+  <script src="nav.js"></script>
+  <script src="settings.js"></script>
+  <script src="totp_setup.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>lucide.createIcons();</script>
+</body>
+</html>

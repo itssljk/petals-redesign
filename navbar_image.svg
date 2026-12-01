@@ -1,0 +1,242 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="80" viewBox="0 0 1200 80" role="img" aria-label="Dense horizontal strip of colourful flowers on dark green">
+  <title>Flower carpet navbar</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1e5a35"/>
+      <stop offset="1" stop-color="#0b2b18"/>
+    </linearGradient>
+
+    <!-- petal templates -->
+    <path id="dp" d="M0 -2C-4.5 -7 -5 -16 0 -23C5 -16 4.5 -7 0 -2Z" stroke="#08301a" stroke-opacity=".3" stroke-width="1" stroke-linejoin="round"/>
+    <path id="cp" d="M0 -2C-5 -7 -6 -14 -2.5 -20L0 -17.5 2.5 -20C6 -14 5 -7 0 -2Z" stroke="#08301a" stroke-opacity=".3" stroke-width="1" stroke-linejoin="round"/>
+    <path id="pp" d="M0 -1.5C-8 -5 -10 -15 -4 -21C-1.5 -23 1.5 -23 4 -21C10 -15 8 -5 0 -1.5Z" stroke="#08301a" stroke-opacity=".3" stroke-width="1" stroke-linejoin="round"/>
+
+    <!-- daisy: 5 petals + yellow centre -->
+    <g id="d5">
+      <use href="#dp"/><use href="#dp" transform="rotate(72)"/><use href="#dp" transform="rotate(144)"/><use href="#dp" transform="rotate(216)"/><use href="#dp" transform="rotate(288)"/>
+      <circle r="5" fill="#ffcf4d"/>
+    </g>
+    <!-- cherry blossom: notched petals + stamens -->
+    <g id="ch">
+      <use href="#cp"/><use href="#cp" transform="rotate(72)"/><use href="#cp" transform="rotate(144)"/><use href="#cp" transform="rotate(216)"/><use href="#cp" transform="rotate(288)"/>
+      <circle r="3.2" fill="#ffd166"/>
+      <g fill="#b5175e">
+        <circle cx="0" cy="-6.6" r="1.3"/><circle cx="6.3" cy="-2" r="1.3"/><circle cx="3.9" cy="5.4" r="1.3"/><circle cx="-3.9" cy="5.4" r="1.3"/><circle cx="-6.3" cy="-2" r="1.3"/>
+      </g>
+    </g>
+    <!-- plumeria: broad overlapping petals -->
+    <g id="pl">
+      <use href="#pp"/><use href="#pp" transform="rotate(72)"/><use href="#pp" transform="rotate(144)"/><use href="#pp" transform="rotate(216)"/><use href="#pp" transform="rotate(288)"/>
+      <circle r="4.6" fill="#ffb703"/><circle r="2.2" fill="#ffe29a"/>
+    </g>
+    <!-- cosmos: 8 petals + dark centre -->
+    <g id="d8">
+      <use href="#dp"/><use href="#dp" transform="rotate(45)"/><use href="#dp" transform="rotate(90)"/><use href="#dp" transform="rotate(135)"/><use href="#dp" transform="rotate(180)"/><use href="#dp" transform="rotate(225)"/><use href="#dp" transform="rotate(270)"/><use href="#dp" transform="rotate(315)"/>
+      <circle r="5.5" fill="#6f4213"/>
+    </g>
+  </defs>
+
+  <rect width="1200" height="80" fill="url(#bg)"/>
+
+  <!-- top edge (clipped) -->
+  <g>
+    <use href="#d5" transform="translate(12.5 2) rotate(40) scale(.55)" fill="#a2d2ff"/>
+    <use href="#d8" transform="translate(62.5 2) rotate(10) scale(.65)" fill="#ffb703"/>
+    <use href="#pl" transform="translate(112.5 2) rotate(60) scale(.5)" fill="#cdb4db"/>
+    <use href="#d5" transform="translate(162.5 2) rotate(25) scale(.6)" fill="#e63946"/>
+    <use href="#d8" transform="translate(212.5 2) rotate(40) scale(.55)" fill="#fff1e6"/>
+    <use href="#pl" transform="translate(262.5 2) rotate(10) scale(.65)" fill="#f72585"/>
+    <use href="#d5" transform="translate(312.5 2) rotate(60) scale(.5)" fill="#ff9770"/>
+    <use href="#d8" transform="translate(362.5 2) rotate(25) scale(.6)" fill="#ff8fa3"/>
+    <use href="#pl" transform="translate(412.5 2) rotate(40) scale(.55)" fill="#ffd166"/>
+    <use href="#d5" transform="translate(462.5 2) rotate(10) scale(.65)" fill="#ffffff"/>
+    <use href="#d8" transform="translate(512.5 2) rotate(60) scale(.5)" fill="#a06cd5"/>
+    <use href="#pl" transform="translate(562.5 2) rotate(25) scale(.6)" fill="#ff477e"/>
+    <use href="#d5" transform="translate(612.5 2) rotate(40) scale(.55)" fill="#a2d2ff"/>
+    <use href="#d8" transform="translate(662.5 2) rotate(10) scale(.65)" fill="#ffb703"/>
+    <use href="#pl" transform="translate(712.5 2) rotate(60) scale(.5)" fill="#cdb4db"/>
+    <use href="#d5" transform="translate(762.5 2) rotate(25) scale(.6)" fill="#e63946"/>
+    <use href="#d8" transform="translate(812.5 2) rotate(40) scale(.55)" fill="#fff1e6"/>
+    <use href="#pl" transform="translate(862.5 2) rotate(10) scale(.65)" fill="#f72585"/>
+    <use href="#d5" transform="translate(912.5 2) rotate(60) scale(.5)" fill="#ff9770"/>
+    <use href="#d8" transform="translate(962.5 2) rotate(25) scale(.6)" fill="#ff8fa3"/>
+    <use href="#pl" transform="translate(1012.5 2) rotate(40) scale(.55)" fill="#ffd166"/>
+    <use href="#d5" transform="translate(1062.5 2) rotate(10) scale(.65)" fill="#ffffff"/>
+    <use href="#d8" transform="translate(1112.5 2) rotate(60) scale(.5)" fill="#a06cd5"/>
+    <use href="#pl" transform="translate(1162.5 2) rotate(25) scale(.6)" fill="#ff477e"/>
+    <use href="#d5" transform="translate(1212.5 2) rotate(40) scale(.55)" fill="#a2d2ff"/>
+  </g>
+
+  <!-- bottom edge (clipped) -->
+  <g>
+    <use href="#d5" transform="translate(-12.5 78) rotate(40) scale(.55)" fill="#ffd166"/>
+    <use href="#d8" transform="translate(37.5 78) rotate(20) scale(.6)" fill="#ffffff"/>
+    <use href="#pl" transform="translate(87.5 78) rotate(50) scale(.5)" fill="#a06cd5"/>
+    <use href="#d5" transform="translate(137.5 78) rotate(10) scale(.65)" fill="#ff477e"/>
+    <use href="#d8" transform="translate(187.5 78) rotate(40) scale(.55)" fill="#a2d2ff"/>
+    <use href="#pl" transform="translate(237.5 78) rotate(20) scale(.6)" fill="#ffb703"/>
+    <use href="#d5" transform="translate(287.5 78) rotate(50) scale(.5)" fill="#cdb4db"/>
+    <use href="#d8" transform="translate(337.5 78) rotate(10) scale(.65)" fill="#e63946"/>
+    <use href="#pl" transform="translate(387.5 78) rotate(40) scale(.55)" fill="#fff1e6"/>
+    <use href="#d5" transform="translate(437.5 78) rotate(20) scale(.6)" fill="#f72585"/>
+    <use href="#d8" transform="translate(487.5 78) rotate(50) scale(.5)" fill="#ff9770"/>
+    <use href="#pl" transform="translate(537.5 78) rotate(10) scale(.65)" fill="#ff8fa3"/>
+    <use href="#d5" transform="translate(587.5 78) rotate(40) scale(.55)" fill="#ffd166"/>
+    <use href="#d8" transform="translate(637.5 78) rotate(20) scale(.6)" fill="#ffffff"/>
+    <use href="#pl" transform="translate(687.5 78) rotate(50) scale(.5)" fill="#a06cd5"/>
+    <use href="#d5" transform="translate(737.5 78) rotate(10) scale(.65)" fill="#ff477e"/>
+    <use href="#d8" transform="translate(787.5 78) rotate(40) scale(.55)" fill="#a2d2ff"/>
+    <use href="#pl" transform="translate(837.5 78) rotate(20) scale(.6)" fill="#ffb703"/>
+    <use href="#d5" transform="translate(887.5 78) rotate(50) scale(.5)" fill="#cdb4db"/>
+    <use href="#d8" transform="translate(937.5 78) rotate(10) scale(.65)" fill="#e63946"/>
+    <use href="#pl" transform="translate(987.5 78) rotate(40) scale(.55)" fill="#fff1e6"/>
+    <use href="#d5" transform="translate(1037.5 78) rotate(20) scale(.6)" fill="#f72585"/>
+    <use href="#d8" transform="translate(1087.5 78) rotate(50) scale(.5)" fill="#ff9770"/>
+    <use href="#pl" transform="translate(1137.5 78) rotate(10) scale(.65)" fill="#ff8fa3"/>
+    <use href="#d5" transform="translate(1187.5 78) rotate(40) scale(.55)" fill="#ffd166"/>
+  </g>
+
+  <!-- upper row -->
+  <g>
+    <use href="#d5" transform="translate(0 14) rotate(10) scale(1.05)" fill="#ff8fa3"/>
+    <use href="#ch" transform="translate(50 14) rotate(35) scale(.9)" fill="#ffd166"/>
+    <use href="#pl" transform="translate(100 14) rotate(60) scale(1.2)" fill="#ffffff"/>
+    <use href="#d8" transform="translate(150 14) rotate(20)" fill="#a06cd5"/>
+    <use href="#d5" transform="translate(200 14) rotate(48) scale(1.15)" fill="#ff477e"/>
+    <use href="#ch" transform="translate(250 14) rotate(5) scale(.95)" fill="#a2d2ff"/>
+    <use href="#pl" transform="translate(300 14) rotate(30) scale(1.1)" fill="#ffb703"/>
+    <use href="#d8" transform="translate(350 14) rotate(55) scale(1.25)" fill="#cdb4db"/>
+    <use href="#d5" transform="translate(400 14) rotate(10) scale(1.05)" fill="#e63946"/>
+    <use href="#ch" transform="translate(450 14) rotate(35) scale(.9)" fill="#fff1e6"/>
+    <use href="#pl" transform="translate(500 14) rotate(60) scale(1.2)" fill="#f72585"/>
+    <use href="#d8" transform="translate(550 14) rotate(20)" fill="#ff9770"/>
+    <use href="#d5" transform="translate(600 14) rotate(48) scale(1.15)" fill="#ff8fa3"/>
+    <use href="#ch" transform="translate(650 14) rotate(5) scale(.95)" fill="#ffd166"/>
+    <use href="#pl" transform="translate(700 14) rotate(30) scale(1.1)" fill="#ffffff"/>
+    <use href="#d8" transform="translate(750 14) rotate(55) scale(1.25)" fill="#a06cd5"/>
+    <use href="#d5" transform="translate(800 14) rotate(10) scale(1.05)" fill="#ff477e"/>
+    <use href="#ch" transform="translate(850 14) rotate(35) scale(.9)" fill="#a2d2ff"/>
+    <use href="#pl" transform="translate(900 14) rotate(60) scale(1.2)" fill="#ffb703"/>
+    <use href="#d8" transform="translate(950 14) rotate(20)" fill="#cdb4db"/>
+    <use href="#d5" transform="translate(1000 14) rotate(48) scale(1.15)" fill="#e63946"/>
+    <use href="#ch" transform="translate(1050 14) rotate(5) scale(.95)" fill="#fff1e6"/>
+    <use href="#pl" transform="translate(1100 14) rotate(30) scale(1.1)" fill="#f72585"/>
+    <use href="#d8" transform="translate(1150 14) rotate(55) scale(1.25)" fill="#ff9770"/>
+    <use href="#d5" transform="translate(1200 14) rotate(10) scale(1.05)" fill="#ff8fa3"/>
+  </g>
+
+  <!-- lower row -->
+  <g>
+    <use href="#pl" transform="translate(0 66) rotate(55) scale(.95)" fill="#a06cd5"/>
+    <use href="#d8" transform="translate(50 66) rotate(20) scale(1.2)" fill="#ff477e"/>
+    <use href="#d5" transform="translate(100 66) rotate(45)" fill="#a2d2ff"/>
+    <use href="#ch" transform="translate(150 66) rotate(10) scale(1.15)" fill="#ffb703"/>
+    <use href="#pl" transform="translate(200 66) rotate(35) scale(.9)" fill="#cdb4db"/>
+    <use href="#d8" transform="translate(250 66) rotate(60) scale(1.25)" fill="#e63946"/>
+    <use href="#d5" transform="translate(300 66) rotate(25) scale(1.05)" fill="#fff1e6"/>
+    <use href="#ch" transform="translate(350 66) rotate(50) scale(1.1)" fill="#f72585"/>
+    <use href="#pl" transform="translate(400 66) rotate(55) scale(.95)" fill="#ff9770"/>
+    <use href="#d8" transform="translate(450 66) rotate(20) scale(1.2)" fill="#ff8fa3"/>
+    <use href="#d5" transform="translate(500 66) rotate(45)" fill="#ffd166"/>
+    <use href="#ch" transform="translate(550 66) rotate(10) scale(1.15)" fill="#ffffff"/>
+    <use href="#pl" transform="translate(600 66) rotate(35) scale(.9)" fill="#a06cd5"/>
+    <use href="#d8" transform="translate(650 66) rotate(60) scale(1.25)" fill="#ff477e"/>
+    <use href="#d5" transform="translate(700 66) rotate(25) scale(1.05)" fill="#a2d2ff"/>
+    <use href="#ch" transform="translate(750 66) rotate(50) scale(1.1)" fill="#ffb703"/>
+    <use href="#pl" transform="translate(800 66) rotate(55) scale(.95)" fill="#cdb4db"/>
+    <use href="#d8" transform="translate(850 66) rotate(20) scale(1.2)" fill="#e63946"/>
+    <use href="#d5" transform="translate(900 66) rotate(45)" fill="#fff1e6"/>
+    <use href="#ch" transform="translate(950 66) rotate(10) scale(1.15)" fill="#f72585"/>
+    <use href="#pl" transform="translate(1000 66) rotate(35) scale(.9)" fill="#ff9770"/>
+    <use href="#d8" transform="translate(1050 66) rotate(60) scale(1.25)" fill="#ff8fa3"/>
+    <use href="#d5" transform="translate(1100 66) rotate(25) scale(1.05)" fill="#ffd166"/>
+    <use href="#ch" transform="translate(1150 66) rotate(50) scale(1.1)" fill="#ffffff"/>
+    <use href="#pl" transform="translate(1200 66) rotate(55) scale(.95)" fill="#a06cd5"/>
+  </g>
+
+  <!-- middle row (large focal flowers) -->
+  <g>
+    <use href="#d8" transform="translate(-25 40) rotate(5) scale(1.2)" fill="#a2d2ff"/>
+    <use href="#ch" transform="translate(25 40) rotate(25) scale(1.15)" fill="#ffb703"/>
+    <use href="#pl" transform="translate(75 40) rotate(50) scale(1.3)" fill="#cdb4db"/>
+    <use href="#d5" transform="translate(125 40) rotate(15) scale(1.05)" fill="#e63946"/>
+    <use href="#d8" transform="translate(175 40) rotate(40) scale(1.25)" fill="#fff1e6"/>
+    <use href="#ch" transform="translate(225 40) rotate(65) scale(1.1)" fill="#f72585"/>
+    <use href="#pl" transform="translate(275 40) rotate(5) scale(1.2)" fill="#ff9770"/>
+    <use href="#d5" transform="translate(325 40) rotate(25) scale(1.15)" fill="#ff8fa3"/>
+    <use href="#d8" transform="translate(375 40) rotate(50) scale(1.3)" fill="#ffd166"/>
+    <use href="#ch" transform="translate(425 40) rotate(15) scale(1.05)" fill="#ffffff"/>
+    <use href="#pl" transform="translate(475 40) rotate(40) scale(1.25)" fill="#a06cd5"/>
+    <use href="#d5" transform="translate(525 40) rotate(65) scale(1.1)" fill="#ff477e"/>
+    <use href="#d8" transform="translate(575 40) rotate(5) scale(1.2)" fill="#a2d2ff"/>
+    <use href="#ch" transform="translate(625 40) rotate(25) scale(1.15)" fill="#ffb703"/>
+    <use href="#pl" transform="translate(675 40) rotate(50) scale(1.3)" fill="#cdb4db"/>
+    <use href="#d5" transform="translate(725 40) rotate(15) scale(1.05)" fill="#e63946"/>
+    <use href="#d8" transform="translate(775 40) rotate(40) scale(1.25)" fill="#fff1e6"/>
+    <use href="#ch" transform="translate(825 40) rotate(65) scale(1.1)" fill="#f72585"/>
+    <use href="#pl" transform="translate(875 40) rotate(5) scale(1.2)" fill="#ff9770"/>
+    <use href="#d5" transform="translate(925 40) rotate(25) scale(1.15)" fill="#ff8fa3"/>
+    <use href="#d8" transform="translate(975 40) rotate(50) scale(1.3)" fill="#ffd166"/>
+    <use href="#ch" transform="translate(1025 40) rotate(15) scale(1.05)" fill="#ffffff"/>
+    <use href="#pl" transform="translate(1075 40) rotate(40) scale(1.25)" fill="#a06cd5"/>
+    <use href="#d5" transform="translate(1125 40) rotate(65) scale(1.1)" fill="#ff477e"/>
+    <use href="#d8" transform="translate(1175 40) rotate(5) scale(1.2)" fill="#a2d2ff"/>
+    <use href="#ch" transform="translate(1225 40) rotate(25) scale(1.15)" fill="#ffb703"/>
+  </g>
+
+  <!-- small filler buds: plug the seams -->
+  <g>
+    <use href="#d8" transform="translate(-12.5 27) rotate(20) scale(.55)" fill="#e63946"/>
+    <use href="#d5" transform="translate(37.5 27) rotate(30) scale(.6)" fill="#fff1e6"/>
+    <use href="#pl" transform="translate(87.5 27) rotate(5) scale(.5)" fill="#f72585"/>
+    <use href="#d8" transform="translate(137.5 27) rotate(50) scale(.65)" fill="#ff9770"/>
+    <use href="#d5" transform="translate(187.5 27) rotate(20) scale(.55)" fill="#ff8fa3"/>
+    <use href="#pl" transform="translate(237.5 27) rotate(30) scale(.6)" fill="#ffd166"/>
+    <use href="#d8" transform="translate(287.5 27) rotate(5) scale(.5)" fill="#ffffff"/>
+    <use href="#d5" transform="translate(337.5 27) rotate(50) scale(.65)" fill="#a06cd5"/>
+    <use href="#pl" transform="translate(387.5 27) rotate(20) scale(.55)" fill="#ff477e"/>
+    <use href="#d8" transform="translate(437.5 27) rotate(30) scale(.6)" fill="#a2d2ff"/>
+    <use href="#d5" transform="translate(487.5 27) rotate(5) scale(.5)" fill="#ffb703"/>
+    <use href="#pl" transform="translate(537.5 27) rotate(50) scale(.65)" fill="#cdb4db"/>
+    <use href="#d8" transform="translate(587.5 27) rotate(20) scale(.55)" fill="#e63946"/>
+    <use href="#d5" transform="translate(637.5 27) rotate(30) scale(.6)" fill="#fff1e6"/>
+    <use href="#pl" transform="translate(687.5 27) rotate(5) scale(.5)" fill="#f72585"/>
+    <use href="#d8" transform="translate(737.5 27) rotate(50) scale(.65)" fill="#ff9770"/>
+    <use href="#d5" transform="translate(787.5 27) rotate(20) scale(.55)" fill="#ff8fa3"/>
+    <use href="#pl" transform="translate(837.5 27) rotate(30) scale(.6)" fill="#ffd166"/>
+    <use href="#d8" transform="translate(887.5 27) rotate(5) scale(.5)" fill="#ffffff"/>
+    <use href="#d5" transform="translate(937.5 27) rotate(50) scale(.65)" fill="#a06cd5"/>
+    <use href="#pl" transform="translate(987.5 27) rotate(20) scale(.55)" fill="#ff477e"/>
+    <use href="#d8" transform="translate(1037.5 27) rotate(30) scale(.6)" fill="#a2d2ff"/>
+    <use href="#d5" transform="translate(1087.5 27) rotate(5) scale(.5)" fill="#ffb703"/>
+    <use href="#pl" transform="translate(1137.5 27) rotate(50) scale(.65)" fill="#cdb4db"/>
+    <use href="#d8" transform="translate(1187.5 27) rotate(20) scale(.55)" fill="#e63946"/>
+  </g>
+  <g>
+    <use href="#d8" transform="translate(-12.5 53) rotate(25) scale(.65)" fill="#fff1e6"/>
+    <use href="#pl" transform="translate(37.5 53) rotate(15) scale(.55)" fill="#f72585"/>
+    <use href="#d5" transform="translate(87.5 53) rotate(45) scale(.6)" fill="#ff9770"/>
+    <use href="#d8" transform="translate(137.5 53) rotate(70) scale(.5)" fill="#ff8fa3"/>
+    <use href="#pl" transform="translate(187.5 53) rotate(25) scale(.65)" fill="#ffd166"/>
+    <use href="#d5" transform="translate(237.5 53) rotate(15) scale(.55)" fill="#ffffff"/>
+    <use href="#d8" transform="translate(287.5 53) rotate(45) scale(.6)" fill="#a06cd5"/>
+    <use href="#pl" transform="translate(337.5 53) rotate(70) scale(.5)" fill="#ff477e"/>
+    <use href="#d5" transform="translate(387.5 53) rotate(25) scale(.65)" fill="#a2d2ff"/>
+    <use href="#d8" transform="translate(437.5 53) rotate(15) scale(.55)" fill="#ffb703"/>
+    <use href="#pl" transform="translate(487.5 53) rotate(45) scale(.6)" fill="#cdb4db"/>
+    <use href="#d5" transform="translate(537.5 53) rotate(70) scale(.5)" fill="#e63946"/>
+    <use href="#d8" transform="translate(587.5 53) rotate(25) scale(.65)" fill="#fff1e6"/>
+    <use href="#pl" transform="translate(637.5 53) rotate(15) scale(.55)" fill="#f72585"/>
+    <use href="#d5" transform="translate(687.5 53) rotate(45) scale(.6)" fill="#ff9770"/>
+    <use href="#d8" transform="translate(737.5 53) rotate(70) scale(.5)" fill="#ff8fa3"/>
+    <use href="#pl" transform="translate(787.5 53) rotate(25) scale(.65)" fill="#ffd166"/>
+    <use href="#d5" transform="translate(837.5 53) rotate(15) scale(.55)" fill="#ffffff"/>
+    <use href="#d8" transform="translate(887.5 53) rotate(45) scale(.6)" fill="#a06cd5"/>
+    <use href="#pl" transform="translate(937.5 53) rotate(70) scale(.5)" fill="#ff477e"/>
+    <use href="#d5" transform="translate(987.5 53) rotate(25) scale(.65)" fill="#a2d2ff"/>
+    <use href="#d8" transform="translate(1037.5 53) rotate(15) scale(.55)" fill="#ffb703"/>
+    <use href="#pl" transform="translate(1087.5 53) rotate(45) scale(.6)" fill="#cdb4db"/>
+    <use href="#d5" transform="translate(1137.5 53) rotate(70) scale(.5)" fill="#e63946"/>
+    <use href="#d8" transform="translate(1187.5 53) rotate(25) scale(.65)" fill="#fff1e6"/>
+  </g>
+</svg>
